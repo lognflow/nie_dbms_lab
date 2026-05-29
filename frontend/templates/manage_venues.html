@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="panel">
+    <h2>Add Venue</h2>
+    <form method="post" action="{{ url_for('manage_venues') }}" class="form grid-form">
+        <input type="hidden" name="action" value="save">
+        <label>Campus
+            <select name="campus_id" required>
+                {% for campus in campuses %}
+                    <option value="{{ campus.campus_id }}">{{ campus.campus_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Venue name <input name="venue_name" required></label>
+        <label>Building <input name="building_name" required></label>
+        <label>Capacity <input type="number" name="capacity" min="1" required></label>
+        <button class="btn btn-primary span-2">Save Venue</button>
+    </form>
+</section>
+<section class="panel">
+    <h2>Venues</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Venue Details</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for venue in venues %}
+                <tr>
+                    <td colspan="2">
+                        <form method="post" action="{{ url_for('manage_venues') }}" class="row-edit">
+                            <input type="hidden" name="action" value="save">
+                            <input type="hidden" name="venue_id" value="{{ venue.venue_id }}">
+                            <select name="campus_id" required>
+                                {% for campus in campuses %}
+                                    <option value="{{ campus.campus_id }}" {{ 'selected' if campus.campus_id == venue.campus_id else '' }}>{{ campus.campus_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <input name="venue_name" value="{{ venue.venue_name }}" required>
+                            <input name="building_name" value="{{ venue.building_name }}" required>
+                            <input type="number" name="capacity" min="1" value="{{ venue.capacity }}" required>
+                            <button class="btn btn-secondary btn-small">Update</button>
+                        </form>
+                        <form method="post" action="{{ url_for('manage_venues') }}" class="delete-form" onsubmit="return confirm('Delete this venue?');">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="venue_id" value="{{ venue.venue_id }}">
+                            <button class="btn btn-danger btn-small">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="stat-grid">
+    <article class="stat"><span>Campuses</span><strong>{{ stats.campuses }}</strong></article>
+    <article class="stat"><span>Venues</span>{% include 'table.html' %}</article>
+    <article class="stat"><span>Users</span><strong>{{ stats.users }}</strong></article>
+    <article class="stat"><span>Active Bookings</span><strong>{{ stats.bookings }}</strong></article>
+</section>
+
+<section class="panel">
+    <div class="section-head">
+        <h2>Recent Bookings</h2>
+        <a class="btn btn-secondary" href="{{ url_for('history') }}">Master History</a>
+    </div>
+    {% include 'bookings_table.html' %}
+</section>
+{% endblock %}

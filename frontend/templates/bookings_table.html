@@ -1,0 +1,50 @@
+<div class="table-wrap">
+    <table>
+        <thead>
+        <tr>
+            <th>Event</th>
+            <th>Booked By</th>
+            <th>Booked On</th>
+            <th>Venue</th>
+            <th>Campus</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% if not recent %}
+            <tr><td colspan="10" class="empty">No bookings found.</td></tr>
+        {% endif %}
+        {% for ba in recent %}
+            <tr>
+                <td>
+                    <strong>{{ ba.event_name }}</strong>
+                    <span class="cell-note">{{ ba.purpose }}</span>
+                </td>
+                <td>{{ ba.name if ba.name else '' }}</td>
+                <td class="cell-note">{{ ba.created_at.strftime('%b %d, %Y %I:%M %p') }}</td>
+                <td>{{ ba.venue_name }}</td>
+                <td>{{ ba.campus_name }}</td>
+                <td>{{ ba.event_date }}</td>
+                <td>{{ ba.start_time_str }} - {{ ba.end_time_str }}</td>
+                <td>
+                    {% set badge_class = 'badge ' + ba.status.lower().replace(' ', '-') %}
+                    <span class="{{ badge_class }}">{{ ba.status }}</span>
+                </td>
+                <td class="actions">
+                    {% if session['user']['role'] == 'Admin' %}
+                        <a class="btn btn-secondary btn-small" href="{{ url_for('edit_booking', id=ba.booking_id) }}">Modify</a>
+                    {% endif %}
+                    {% if ba.status == 'Confirmed' %}
+                        <button class="btn btn-danger btn-small" data-cancel-open data-booking="{{ ba.booking_id }}">Cancel</button>
+                    {% else %}
+                        <span class="cell-note">{{ ba.cancel_reason or '' }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

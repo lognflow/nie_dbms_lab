@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="stat-grid two">
+    <article class="stat"><span>Active Bookings</span><strong>{{ active_count }}</strong></article>
+    <article class="stat"><span>Your Campus</span><strong>{{ session['user']['campus_name'] if session['user']['campus_name'] else 'All' }}</strong></article>
+</section>
+
+<section class="panel">
+    <div class="section-head">
+        <h2>Your Recent Bookings</h2>
+        <a class="btn btn-secondary" href="{{ url_for('history') }}">View History</a>
+    </div>
+    {% include 'bookings_table.html' %}
+</section>
+{% endblock %}

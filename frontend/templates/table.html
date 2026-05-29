@@ -1,0 +1,22 @@
+<div class="table-scrap">
+    <table>
+        <thead>
+        <tr>
+            <th>Campus</th>
+            <th>Count</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for b in stats.venues %}
+            <tr>
+                <td>{{ b.campus_name }}</td>
+                <td>{{ b.c }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="2" style="text-align: center; color: var(--muted); font-style: italic;">No venues</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

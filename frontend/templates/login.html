@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="login-panel">
+    <div class="login-card">
+        <img class="login-logo" src="{{ url_for('static', filename='nie_logo.png') }}" alt="NIE College Logo">
+        <h1>Venue Booking</h1>
+        <form method="post" action="{{ url_for('login') }}" class="form stack">
+            <label>
+                Gmail
+                <input type="email" name="email" placeholder="principal@nie.ac.in" required>
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" placeholder="Enter password" required>
+            </label>
+            <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

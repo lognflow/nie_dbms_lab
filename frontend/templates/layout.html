@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | Venue Booking</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='nie_logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body
+    data-flash='[ {% for category, message in get_flashed_messages(with_categories=true) %} {"type": {{ category|tojson }}, "message": {{ message|tojson }}} {{ "," if not loop.last else "" }} {% endfor %} ]'>
+    <div class="app-shell">
+        {% if session.get('user') %}
+        <aside class="sidebar">
+            <a class="brand"
+                href="{{ url_for('admin_dashboard' if session['user']['role'] == 'Admin' else 'user_dashboard') }}">
+                <img class="brand-logo" src="{{ url_for('static', filename='nie_logo.png') }}" alt="NIE Logo">
+                <span>Venue Booking</span>
+            </a>
+            <nav class="nav">
+                <a
+                    href="{{ url_for('admin_dashboard' if session['user']['role'] == 'Admin' else 'user_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('book_venue') }}">Book Venue</a>
+                <a href="{{ url_for('history') }}">History</a>
+                <a href="{{ url_for('calendar') }}">Calendar</a>
+                {% if session['user']['role'] == 'Admin' %}
+                <a href="{{ url_for('manage_users') }}">Users</a>
+                <a href="{{ url_for('manage_venues') }}">Venues</a>
+                <a href="{{ url_for('manage_campuses') }}">Campuses</a>
+                {% endif %}
+            </nav>
+            <div class="profile-mini">
+                <strong>{{ session['user']['name'] }}</strong>
+                <span>{{ session['user']['designation'] }}</span>
+                <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </aside>
+        {% endif %}
+        <main class="{{ 'content' if session.get('user') else 'login-content' }}">
+            {% if session.get('user') %}
+            <header class="topbar">
+                <div>
+                    <h1>{{ title }}</h1>
+                </div>
+                <div class="topbar-actions">
+
+                </div>
+            </header>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+
+        </main>
+    </div>
+    {% if session.get('user') %}
+    <dialog id="cancelDialog" class="modal">
+        <form method="post" action="{{ url_for('cancel_booking') }}" class="form stack">
+            <input type="hidden" name="booking_id" id="cancelBookingId">
+            <h2>Cancel Booking</h2>
+            <label>
+                Mandatory cancel reason
+                <textarea name="cancel_reason" rows="4" required></textarea>
+            </label>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" type="button" data-cancel-close>Cancel</button>
+                <button class="btn btn-danger" type="submit">OK</button>
+            </div>
+        </form>
+    </dialog>
+    {% endif %}
+    <div id="toast-root" class="toast-root"></div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>

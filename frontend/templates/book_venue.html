@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="panel">
+    <form method="get" class="filters">
+        <label>
+            Campus
+            <select name="campus_id" onchange="this.form.submit()" required>
+                <option value="">Select campus</option>
+                {% for campus in campuses %}
+                    <option value="{{ campus.campus_id }}" {{ 'selected' if campus.campus_id|string == selectedCampus|string else '' }}>
+                        {{ campus.campus_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+    </form>
+
+    <form method="post" action="{{ url_for('book_venue') }}" class="form grid-form">
+        <label>
+            Venue
+            <select name="venue_id" id="venueSelect" required>
+                <option value="">Select venue</option>
+                {% for venue in venues %}
+                    <option value="{{ venue.venue_id }}" data-capacity="{{ venue.capacity }}">
+                        {{ venue.venue_name }} - {{ venue.building_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Capacity
+            <input type="text" id="capacityDisplay" value="Select a venue" readonly>
+        </label>
+        <label>
+            Event date
+            <input type="date" name="event_date" min="{{ current_date }}" value="{{ selected_date or '' }}" required>
+        </label>
+        <label>
+            Start time
+            <input type="time" name="start_time" required>
+        </label>
+        <label>
+            End time
+            <input type="time" name="end_time" required>
+        </label>
+        <label>
+            Event name
+            <input type="text" name="event_name" maxlength="160" required>
+        </label>
+        <label class="span-2">
+            Purpose
+            <textarea name="purpose" rows="4" required></textarea>
+        </label>
+        <button class="btn btn-primary span-2" type="submit">Confirm Booking</button>
+    </form>
+</section>
+{% endblock %}

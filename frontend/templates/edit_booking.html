@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="panel">
+    <p class="muted">Master Override for booking by {{ booking.name }}.</p>
+    <form method="post" action="{{ url_for('edit_booking') }}" class="form grid-form">
+        <input type="hidden" name="booking_id" value="{{ booking.booking_id }}">
+        <label>Venue
+            <select name="venue_id" id="venueSelect" required>
+                {% for venue in venues %}
+                    <option value="{{ venue.venue_id }}" data-capacity="{{ venue.capacity }}" {{ 'selected' if venue.venue_id == booking.venue_id else '' }}>
+                        {{ venue.campus_name }} - {{ venue.venue_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Capacity <input id="capacityDisplay" readonly></label>
+        <label>Event date <input type="date" name="event_date" value="{{ booking.event_date }}" required></label>
+        <label>Start time
+            <input type="time" name="start_time" value="{{ booking.start_time }}" required>
+        </label>
+        <label>End time
+            <input type="time" name="end_time" value="{{ booking.end_time }}" required>
+        </label>
+        <label>Event name <input name="event_name" value="{{ booking.event_name }}" required></label>
+        <label class="span-2">Purpose <textarea name="purpose" rows="4" required>{{ booking.purpose }}</textarea></label>
+        <button class="btn btn-primary span-2">Save Override</button>
+    </form>
+</section>
+{% endblock %}

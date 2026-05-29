@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="panel">
+    <h2>Add User</h2>
+    <form method="post" action="{{ url_for('manage_users') }}" class="form grid-form">
+        <input type="hidden" name="action" value="save">
+        <label>Name <input name="name" required></label>
+        <label>Gmail <input type="email" name="email" required></label>
+        <label>Password <input type="password" name="password" required></label>
+        <label>Campus
+            <select name="campus_id">
+                <option value="">All campuses / Admin</option>
+                {% for campus in campuses %}
+                <option value="{{ campus.campus_id }}">{{ campus.campus_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Designation <input name="designation" placeholder="HOD-CSE" required></label>
+        <label>Role
+            <select name="role">
+                <option value="User">User</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </label>
+        <button class="btn btn-primary span-2">Save User</button>
+    </form>
+</section>
+<section class="panel">
+    <h2>User Accounts</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>User Details</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td colspan="2">
+                        <form method="post" action="{{ url_for('manage_users') }}" class="row-edit">
+                            <input type="hidden" name="action" value="save">
+                            <input type="hidden" name="user_id" value="{{ u.user_id }}">
+                            <input name="name" value="{{ u.name }}" required>
+                            <input type="email" name="email" value="{{ u.email }}" required>
+                            <input type="password" name="password" placeholder="New password">
+                            <select name="campus_id">
+                                <option value="">All campuses / Admin</option>
+                                {% for campus in campuses %}
+                                <option value="{{ campus.campus_id }}" {{ 'selected' if campus.campus_id==u.campus_id
+                                    else '' }}>{{ campus.campus_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <input name="designation" value="{{ u.designation }}" required>
+                            <select name="role">
+                                <option value="User" {{ 'selected' if u.role=='User' else '' }}>User</option>
+                                <option value="Admin" {{ 'selected' if u.role=='Admin' else '' }}>Admin</option>
+                            </select>
+                            <button class="btn btn-secondary btn-small">Update</button>
+                        </form>
+                        {% if u.user_id != session['user']['user_id'] %}
+                        <form method="post" action="{{ url_for('manage_users') }}" class="delete-form"
+                            onsubmit="return confirm('Delete this user?');">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="user_id" value="{{ u.user_id }}">
+                            <button class="btn btn-danger btn-small">Delete</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

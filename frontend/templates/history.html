@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="panel">
+    <div class="section-head">
+        <h2>{{ 'All Campus Bookings' if session['user']['role'] == 'Admin' else 'Your Bookings' }}</h2>
+        <a class="btn btn-primary" href="{{ url_for('book_venue') }}">New Booking</a>
+    </div>
+    {% set recent = bookings %}
+    {% include 'bookings_table.html' %}
+</section>
+{% endblock %}

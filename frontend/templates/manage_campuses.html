@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="panel">
+    <h2>Add Campus</h2>
+    <form method="post" action="{{ url_for('manage_campuses') }}" class="form inline-form">
+        <input type="hidden" name="action" value="save">
+        <label>Campus name <input name="campus_name" required></label>
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+</section>
+<section class="panel">
+    <h2>Campuses</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Name</th><th>Rename</th><th>Delete</th></tr></thead>
+            <tbody>
+            {% for campus in campuses %}
+                <tr>
+                    <td>{{ campus.campus_name }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('manage_campuses') }}" class="row-form">
+                            <input type="hidden" name="action" value="save">
+                            <input type="hidden" name="campus_id" value="{{ campus.campus_id }}">
+                            <input name="campus_name" value="{{ campus.campus_name }}" required>
+                            <button class="btn btn-secondary btn-small">Update</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" action="{{ url_for('manage_campuses') }}" onsubmit="return confirm('Delete this campus?');">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="campus_id" value="{{ campus.campus_id }}">
+                            <button class="btn btn-danger btn-small">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
